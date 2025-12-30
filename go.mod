@@ -1,4 +1,4 @@
-module github.com/Insua/hik_cloud
+module github.com/waset/hik_cloud
 
 go 1.15
 

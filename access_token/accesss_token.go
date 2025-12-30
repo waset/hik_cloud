@@ -1,6 +1,6 @@
 package access_token
 
-import "github.com/Insua/hik_cloud/context"
+import "github.com/waset/hik_cloud/context"
 
 type AccessToken struct {
 	*context.Context

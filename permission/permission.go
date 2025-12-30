@@ -1,8 +1,8 @@
 package permission
 
 import (
-	"github.com/Insua/hik_cloud/http"
 	"github.com/gogf/gf/util/gconv"
+	"github.com/waset/hik_cloud/http"
 )
 
 const (
@@ -13,7 +13,7 @@ type PersonType uint8
 
 const (
 	Property PersonType = iota //[0]物业
-	Resident //[1]住户
+	Resident                   //[1]住户
 )
 
 type Permission struct {
@@ -27,12 +27,12 @@ func NewPermission(http *http.Http) *Permission {
 }
 
 type PersonDeviceData struct {
-	PersonId string `c:"personId" json:"person_id"` //人员ID
-	CommunityId string `c:"communityId" json:"community_id"` //社区ID
-	PersonType PersonType `c:"personType" json:"person_type"` //人员类型
+	PersonId    string     `c:"personId" json:"person_id"`       //人员ID
+	CommunityId string     `c:"communityId" json:"community_id"` //社区ID
+	PersonType  PersonType `c:"personType" json:"person_type"`   //人员类型
 }
 
-func (p *Permission) PersonDevice(data *PersonDeviceData) ([]byte, error)  {
+func (p *Permission) PersonDevice(data *PersonDeviceData) ([]byte, error) {
 	body, err := p.Http.Get(personDeviceListUrl, gconv.Map(data))
 	return body, err
 }

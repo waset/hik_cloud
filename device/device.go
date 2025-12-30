@@ -1,18 +1,18 @@
 package device
 
 import (
-	"github.com/Insua/hik_cloud/community"
-	"github.com/Insua/hik_cloud/http"
+	"github.com/waset/hik_cloud/community"
+	"github.com/waset/hik_cloud/http"
 
 	"github.com/gogf/gf/util/gconv"
 )
 
 const (
-	createUrl = "https://api2.hik-cloud.com/api/v1/estate/devices"
-	updateUrl = "https://api2.hik-cloud.com/api/v1/estate/devices/actions/updateDevice"
-	deleteUrl = "https://api2.hik-cloud.com/api/v1/estate/devices/actions/deleteDevice"
-	detailUrl = "https://api2.hik-cloud.com/api/v1/estate/devices"
-	listCommunityUrl = "https://api2.hik-cloud.com/api/v1/estate/devices/actions/listByCommunityId"
+	createUrl               = "https://api2.hik-cloud.com/api/v1/estate/devices"
+	updateUrl               = "https://api2.hik-cloud.com/api/v1/estate/devices/actions/updateDevice"
+	deleteUrl               = "https://api2.hik-cloud.com/api/v1/estate/devices/actions/deleteDevice"
+	detailUrl               = "https://api2.hik-cloud.com/api/v1/estate/devices"
+	listCommunityUrl        = "https://api2.hik-cloud.com/api/v1/estate/devices/actions/listByCommunityId"
 	listCommunityChannelUrl = "https://api2.hik-cloud.com/api/v1/estate/devices/channels/actions/listByCommunityId"
 )
 
@@ -37,7 +37,7 @@ type CreateData struct {
 }
 
 type UpdateData struct {
-	DeviceId string `c:"deviceId" json:"device_id"` //设备ID
+	DeviceId   string `c:"deviceId" json:"device_id"`     //设备ID
 	DeviceName string `c:"deviceName" json:"device_name"` //设备名称
 }
 
@@ -55,22 +55,22 @@ func (d *Device) Update(data *UpdateData) ([]byte, error) {
 	return body, err
 }
 
-func (d *Device) Delete(data *Data) ([]byte, error)  {
+func (d *Device) Delete(data *Data) ([]byte, error) {
 	body, err := d.Http.Post(deleteUrl, gconv.Map(data))
 	return body, err
 }
 
-func (d *Device) Detail(data *Data) ([]byte, error)  {
+func (d *Device) Detail(data *Data) ([]byte, error) {
 	body, err := d.Http.Get(detailUrl, gconv.Map(data))
 	return body, err
 }
 
-func (d *Device) ListCommunity(data *community.ListCommunityData) ([]byte, error)  {
+func (d *Device) ListCommunity(data *community.ListCommunityData) ([]byte, error) {
 	body, err := d.Http.Post(listCommunityUrl, gconv.MapDeep(data))
 	return body, err
 }
 
-func (d *Device) ListCommunityChannel(data *community.ListCommunityData) ([]byte, error)  {
+func (d *Device) ListCommunityChannel(data *community.ListCommunityData) ([]byte, error) {
 	body, err := d.Http.Get(listCommunityChannelUrl, gconv.MapDeep(data))
 	return body, err
 }

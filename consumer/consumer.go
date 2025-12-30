@@ -3,19 +3,20 @@ package consumer
 import (
 	"errors"
 	"fmt"
-	"github.com/Insua/hik_cloud/http"
+
 	"github.com/gogf/gf/crypto/gsha1"
 	"github.com/gogf/gf/encoding/gjson"
 	"github.com/gogf/gf/frame/g"
 	"github.com/gogf/gf/util/gconv"
+	"github.com/waset/hik_cloud/http"
 )
 
 const (
-	CacheConstomerIdPrefix ="hik_cloud_customer_id_"
+	CacheConstomerIdPrefix = "hik_cloud_customer_id_"
 )
 
 const (
-	createUrl = "https://api2.hik-cloud.com/api/v1/mq/consumer/group1"
+	createUrl  = "https://api2.hik-cloud.com/api/v1/mq/consumer/group1"
 	consumeUrl = "https://api2.hik-cloud.com/api/v1/mq/consumer/messages"
 )
 
@@ -24,8 +25,8 @@ type Consumer struct {
 }
 
 type ConsumeData struct {
-	ConsumerId string `c:"consumerId" json:"consumer_id"` //消费者ID
-	AutoCommit bool `c:"autoCommit, omitempty" json:"auto_commit"` //是否自动提交偏移量，默认false
+	ConsumerId string `c:"consumerId" json:"consumer_id"`            //消费者ID
+	AutoCommit bool   `c:"autoCommit, omitempty" json:"auto_commit"` //是否自动提交偏移量，默认false
 }
 
 func NewConsumer(http *http.Http) *Consumer {
@@ -41,12 +42,12 @@ func (c *Consumer) Create() ([]byte, error) {
 	return body, err
 }
 
-func (c *Consumer) Consume(data *ConsumeData) ([]byte,error)  {
+func (c *Consumer) Consume(data *ConsumeData) ([]byte, error) {
 	body, err := c.Http.PostFormUrl(consumeUrl, gconv.Map(data))
 	return body, err
 }
 
-func (c *Consumer) Messages() ([]byte, error)  {
+func (c *Consumer) Messages() ([]byte, error) {
 	customerId := ""
 	cacheValue, getRedisErr := c.Http.Redis.DoVar("GET", c.cacheKey())
 	if getRedisErr == nil && len(gconv.String(cacheValue)) > 0 {
@@ -76,7 +77,7 @@ func (c *Consumer) Messages() ([]byte, error)  {
 		AutoCommit: true,
 	}
 
-	consume, consumeErr :=  c.Consume(&data)
+	consume, consumeErr := c.Consume(&data)
 	if consumeErr != nil {
 		return nil, consumeErr
 	}

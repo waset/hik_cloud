@@ -1,7 +1,7 @@
 package building
 
 import (
-	"github.com/Insua/hik_cloud/community"
+	"github.com/waset/hik_cloud/community"
 
 	"github.com/gogf/gf/frame/g"
 	"github.com/gogf/gf/util/gconv"

@@ -4,7 +4,6 @@ import "github.com/gogf/gf/util/gconv"
 
 const (
 	faceIssuedUrl = "https://api2.hik-cloud.com/api/v1/estate/entranceGuard/permissions/actions/faceIssued"
-	deleteFaceUrl = "https://api2.hik-cloud.com/api/v1/estate/entranceGuard/permissions/actions/deleteFaceIssued"
 )
 
 type FaceIssuedData struct {

@@ -1,19 +1,19 @@
 package hik_cloud
 
 import (
-	"github.com/Insua/hik_cloud/access_token"
-	"github.com/Insua/hik_cloud/building"
-	"github.com/Insua/hik_cloud/community"
-	"github.com/Insua/hik_cloud/config"
-	"github.com/Insua/hik_cloud/consumer"
-	"github.com/Insua/hik_cloud/context"
-	"github.com/Insua/hik_cloud/credential"
-	"github.com/Insua/hik_cloud/device"
-	"github.com/Insua/hik_cloud/http"
-	"github.com/Insua/hik_cloud/permission"
-	"github.com/Insua/hik_cloud/person"
-	"github.com/Insua/hik_cloud/property"
-	"github.com/Insua/hik_cloud/visitor"
+	"github.com/waset/hik_cloud/access_token"
+	"github.com/waset/hik_cloud/building"
+	"github.com/waset/hik_cloud/community"
+	"github.com/waset/hik_cloud/config"
+	"github.com/waset/hik_cloud/consumer"
+	"github.com/waset/hik_cloud/context"
+	"github.com/waset/hik_cloud/credential"
+	"github.com/waset/hik_cloud/device"
+	"github.com/waset/hik_cloud/http"
+	"github.com/waset/hik_cloud/permission"
+	"github.com/waset/hik_cloud/person"
+	"github.com/waset/hik_cloud/property"
+	"github.com/waset/hik_cloud/visitor"
 )
 
 type HikCloud struct {
@@ -63,12 +63,12 @@ func (hc *HikCloud) GetPermission() *permission.Permission {
 	return permission.NewPermission(h)
 }
 
-func (hc *HikCloud) GetVisitor() *visitor.Visitor{
+func (hc *HikCloud) GetVisitor() *visitor.Visitor {
 	h := http.NewHttp(hc.ctx)
 	return visitor.NewVisitor(h)
 }
 
-func (hc *HikCloud) GetConsumer() *consumer.Consumer{
+func (hc *HikCloud) GetConsumer() *consumer.Consumer {
 	h := http.NewHttp(hc.ctx)
 	return consumer.NewConsumer(h)
 }

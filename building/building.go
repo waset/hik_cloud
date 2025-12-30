@@ -1,9 +1,9 @@
 package building
 
 import (
-	"github.com/Insua/hik_cloud/community"
-	"github.com/Insua/hik_cloud/context"
-	"github.com/Insua/hik_cloud/http"
+	"github.com/waset/hik_cloud/community"
+	"github.com/waset/hik_cloud/context"
+	"github.com/waset/hik_cloud/http"
 
 	"github.com/gogf/gf/util/gconv"
 )
